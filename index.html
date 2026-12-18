@@ -57,13 +57,13 @@
       background-color: var(--bg-kernel);
       color: var(--text-main);
       font-family: var(--font-sans);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
       background-color: var(--bg-kernel);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       position: relative;
     }
 
@@ -806,10 +806,11 @@
     }
 
     .project-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-glass);
+      background: linear-gradient(155deg, rgba(18, 26, 46, 0.82), rgba(9, 13, 25, 0.88));
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 24px;
       padding: 2rem;
       position: relative;
@@ -817,17 +818,23 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out-expo);
       transform-style: preserve-3d;
     }
 
+    .project-card > div {
+      transform: translateZ(14px);
+    }
+
+    .project-card.span-12 { grid-column: span 12; }
     .project-card.span-6 { grid-column: span 6; }
     .project-card.span-4 { grid-column: span 4; }
 
     .project-card:hover,
     .project-card:active {
       border-color: var(--border-glow);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 240, 255, 0.1);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 0 36px rgba(0, 240, 255, 0.16), inset 0 1px 0 rgba(0, 240, 255, 0.35);
     }
 
     .card-glare {
@@ -950,13 +957,17 @@
     }
 
     .hard-skill-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
+      background: linear-gradient(160deg, rgba(16, 24, 43, 0.8), rgba(8, 12, 23, 0.86));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
       padding: 1.75rem 1.5rem;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       transition: all 0.35s var(--ease-out-expo);
+      transform-style: preserve-3d;
     }
 
     .hard-skill-card:hover,
@@ -1234,6 +1245,7 @@
       .hero-grid {
         grid-template-columns: 1fr;
       }
+      .project-card.span-12,
       .project-card.span-6,
       .project-card.span-4 {
         grid-column: span 12;
@@ -1245,7 +1257,8 @@
 
     @media (max-width: 768px) {
       .system-topbar,
-      .nav-links {
+      .nav-links,
+      .swatch-group {
         display: none !important;
       }
 
@@ -1521,13 +1534,48 @@
         </div>
 
         <div class="filter-bar reveal-on-scroll">
-          <button class="filter-btn active" onclick="filterProjects('all', this)" data-cursor="ALL_NODES">All Deployments (6)</button>
+          <button class="filter-btn active" onclick="filterProjects('all', this)" data-cursor="ALL_NODES">All Deployments (7)</button>
           <button class="filter-btn" onclick="filterProjects('industrial', this)" data-cursor="PLC_HMI">PLC, HMI &amp; Industrial Softwares (2)</button>
           <button class="filter-btn" onclick="filterProjects('software-auto', this)" data-cursor="SOFTWARE_BOTS">Software Automation &amp; Data (2)</button>
+          <button class="filter-btn" onclick="filterProjects('mobile-sec', this)" data-cursor="ANDROID_SEC">Android &amp; Security (1)</button>
           <button class="filter-btn" onclick="filterProjects('pos', this)" data-cursor="ENTERPRISE_POS">Industrial POS &amp; Inventory (2)</button>
         </div>
 
         <div class="projects-grid" id="projectsGrid">
+          <!-- 0. Featured Android Anti-Theft Flagship: Find My Phone -->
+          <div class="project-card span-12 tilt-card reveal-on-scroll" data-category="mobile-sec" onclick="openArchModal(6)" data-cursor="INSPECT_ANDROID" style="border-color: rgba(0, 240, 255, 0.32);">
+            <div class="card-glare"></div>
+            <div>
+              <div class="proj-top-bar">
+                <div class="proj-icon-box" style="background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: var(--accent-secondary);"><i class="fas fa-shield-halved"></i></div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                  <span class="proj-status-badge"><i class="fab fa-android"></i> v2.0 Live • 120Hz Compose</span>
+                </div>
+              </div>
+              <div class="proj-client">Featured Product • Android Anti-Theft &amp; Remote Recovery</div>
+              <h3 class="proj-title">Find My Phone — Lock Guard, DND Siren &amp; Dual-SIM GPS Recovery</h3>
+              <p class="proj-desc">
+                Full-stack Android security suite built in Kotlin, Jetpack Compose (120Hz), Hilt, Room, and Accessibility Services. Detects emergency keywords across WhatsApp, Instagram, Telegram &amp; direct SMS; disables Do Not Disturb to sound a max-volume siren; recovers live parallel GPS coordinates via Dual-SIM SMS; and blocks Lock Screen Control Panel &amp; Power Menu tampering with a SHA-256 PIN gate.
+              </p>
+            </div>
+            <div class="proj-footer">
+              <div class="tech-tags">
+                <span class="tech-tag">Kotlin / Compose 120Hz</span>
+                <span class="tech-tag">Accessibility Lock Guard</span>
+                <span class="tech-tag">Dual-SIM GPS SMS</span>
+                <span class="tech-tag">Hilt + Room + DataStore</span>
+              </div>
+              <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                <a href="https://asadirfan970.github.io/FindMyPhoneWebsite/" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inspect-arch-btn" style="text-decoration:none; color:var(--accent-secondary);" data-cursor="LIVE_SITE">
+                  Live 3D Site &amp; APK <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inspect-arch-btn" style="text-decoration:none;" data-cursor="GITHUB_REPO">
+                  GitHub <i class="fab fa-github"></i>
+                </a>
+                <button class="inspect-arch-btn">Architecture <i class="fas fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
           <!-- 1. Industrial PLC & HMI Monitoring Station -->
           <div class="project-card span-6 tilt-card reveal-on-scroll" data-category="industrial" onclick="openArchModal(0)" data-cursor="INSPECT_ARCH">
             <div class="card-glare"></div>
@@ -1911,6 +1959,17 @@
           { step: '03 // PERSISTENCE', name: 'Embedded SQLite Transaction Ledger' }
         ],
         log: `[APP_INIT] Offline database checked and mounted.\n[STOCK] Low-quantity alerts triggered for machinery consumables.\n[REPORT] Daily sales report exported in CSV & PDF formats.`
+      },
+      {
+        title: 'Find My Phone v2.0 — Anti-Theft & Recovery Suite',
+        client: 'Android Security Product • Kotlin / Jetpack Compose 120Hz / Hilt / Room',
+        desc: 'Monitors incoming notifications from any app (WhatsApp, Instagram, Telegram, SMS) plus direct SMS PDUs, overrides DND to trigger an un-backable siren, dispatches Dual-SIM verified GPS Maps links, and blocks Lock Screen Quick Settings & Power Menu tampering via Accessibility Service.',
+        nodes: [
+          { step: '01 // TRIGGER ENGINE', name: 'All-App NotificationListener & Direct SmsTriggerReceiver' },
+          { step: '02 // RECOVERY CORE', name: 'Dual-Path DND Off + Parallel GPS + Dual-SIM SMS' },
+          { step: '03 // LOCK GUARD', name: 'Accessibility QS/Power Blocker + SHA-256 PIN + Device Admin' }
+        ],
+        log: `[TRIGGER_ENGINE] Matched keyword from WhatsApp/SMS (5s mutex lock active).\n[DND_MANAGER] InterruptionFilter set to ALL + volumes maximized.\n[LOCATE_CORE] Live GPS 12m acc -> Dual-SIM GSM-7 SMS confirmed RESULT_OK.\n[LOCK_GUARD] Blocked lock-screen Quick Settings & Power Menu attempt.`
       }
     ];
 
@@ -1948,13 +2007,14 @@
     const terminalInput = document.getElementById('terminalInput');
 
     const cliCommands = {
-      help: `Available commands: <strong style="color:#fff">whoami</strong>, <strong style="color:#fff">plc</strong>, <strong style="color:#fff">hmi</strong>, <strong style="color:#fff">data</strong>, <strong style="color:#fff">automation</strong>, <strong style="color:#fff">projects</strong>, <strong style="color:#fff">clear</strong>`,
+      help: `Available commands: <strong style="color:#fff">whoami</strong>, <strong style="color:#fff">plc</strong>, <strong style="color:#fff">hmi</strong>, <strong style="color:#fff">data</strong>, <strong style="color:#fff">automation</strong>, <strong style="color:#fff">findmyphone</strong>, <strong style="color:#fff">projects</strong>, <strong style="color:#fff">clear</strong>`,
       whoami: `<strong>Asad Irfan</strong> — Automation Engineer, PLC/HMI Programmer &amp; CEO at MetaBiz Solutions. Bridging factory floor hardware with modern software intelligence.`,
       plc: `• <strong>PLC Hardware &amp; Environments:</strong> Siemens S7-1200 / S7-1500, Allen-Bradley Micro800, Omron<br>• <strong>Languages:</strong> Ladder Logic (LD), Structured Text (ST), Function Block Diagram (FBD)<br>• <strong>Communication:</strong> Modbus RTU/TCP, Profinet, Ethernet/IP`,
       hmi: `• <strong>HMI / SCADA:</strong> Siemens WinCC (TIA Portal), FactoryTalk View, Ignition SCADA<br>• <strong>Capabilities:</strong> Real-time process visualization, animated diagnostics, alarm logs, recipe management`,
       data: `• <strong>Data Management:</strong> SQL Server, MySQL, SQLite, MongoDB<br>• <strong>Pipelines:</strong> Industrial Telemetry Logging, Shop-floor to Cloud ETL, REST APIs`,
       automation: `• <strong>Software Automation:</strong> Web Scraping (Scrapy, Selenium), Headless Bots, Task Queues, Python Automation, AWS Serverless`,
-      projects: `• <strong>Automated Batching PLC/HMI</strong> (Siemens TIA Portal)<br>• <strong>SCADA Telemetry &amp; Logger</strong> (C#, OPC-UA, SQL)<br>• <strong>US Cloud Automation Suite</strong> (Python, AWS)<br>• <strong>Market Scraper</strong> (50k/hr, MongoDB)<br>• <strong>Shameem Autos POS</strong> (C#, MySQL)<br>• <strong>Baloch Tools POS</strong> (Python, SQLite)`,
+      findmyphone: `<strong>Find My Phone v2.0 (Android)</strong> — Universal keyword alarm (DND off), Dual-SIM GPS SMS recovery &amp; Lock Screen Control Panel/Power Menu Guard.<br>• Live 3D Site: <a href="https://asadirfan970.github.io/FindMyPhoneWebsite/" target="_blank" style="color:var(--accent-primary);text-decoration:underline;">asadirfan970.github.io/FindMyPhoneWebsite/</a>`,
+      projects: `• <strong>Find My Phone v2.0</strong> (Android Anti-Theft, 120Hz Compose)<br>• <strong>Automated Batching PLC/HMI</strong> (Siemens TIA Portal)<br>• <strong>SCADA Telemetry &amp; Logger</strong> (C#, OPC-UA, SQL)<br>• <strong>US Cloud Automation Suite</strong> (Python, AWS)<br>• <strong>Market Scraper</strong> (50k/hr, MongoDB)<br>• <strong>Shameem Autos POS</strong> (C#, MySQL)<br>• <strong>Baloch Tools POS</strong> (Python, SQLite)`,
       company: `<strong>MetaBiz Solutions</strong> — Official website: <a href="https://metabizsolutions.github.io/official-website/" target="_blank" style="color:var(--accent-primary);text-decoration:underline;">metabizsolutions.github.io/official-website/</a>`,
       contact: `• <strong>WhatsApp:</strong> <a href="https://wa.me/923226527520" target="_blank" style="color:var(--accent-secondary);">+92 322 6527520</a><br>• <strong>Email:</strong> asadirfanmzg@gmail.com`
     };
@@ -2215,55 +2275,94 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+      const ambient = new THREE.AmbientLight(0xffffff, 0.45);
       scene.add(ambient);
 
-      const point1 = new THREE.PointLight(0x00f0ff, 2.5, 100);
+      const hemi = new THREE.HemisphereLight(0x00f0ff, 0x6366f1, 0.9);
+      scene.add(hemi);
+
+      const point1 = new THREE.PointLight(0x00f0ff, 3.4, 120);
       point1.position.set(16, 14, 15);
       scene.add(point1);
 
-      const point2 = new THREE.PointLight(0x10b981, 2.5, 100);
+      const point2 = new THREE.PointLight(0x10b981, 3.2, 120);
       point2.position.set(-16, -14, 12);
       scene.add(point2);
 
-      threePrimaryMat = new THREE.MeshStandardMaterial({
+      const rimLight = new THREE.DirectionalLight(0xffffff, 1.15);
+      rimLight.position.set(-6, 12, 10);
+      scene.add(rimLight);
+
+      // Rich 3D Physical Materials: Brushed Titanium Wireframe + Translucent Crystal Core + Glossy Alloy Rings
+      threePrimaryMat = new THREE.MeshPhysicalMaterial({
         color: 0x00f0ff,
-        wireframe: true,
-        roughness: 0.2,
-        metalness: 0.8
+        emissive: 0x004455,
+        emissiveIntensity: 0.45,
+        roughness: 0.14,
+        metalness: 0.88,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        wireframe: true
       });
 
-      threeSecondaryMat = new THREE.MeshStandardMaterial({
-        color: 0x10b981,
-        wireframe: true,
+      const crystalCoreMat = new THREE.MeshPhysicalMaterial({
+        color: 0x6366f1,
+        emissive: 0x10b981,
+        emissiveIntensity: 0.28,
+        roughness: 0.08,
+        metalness: 0.25,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
         transparent: true,
-        opacity: 0.35
+        opacity: 0.58
+      });
+
+      threeSecondaryMat = new THREE.MeshPhysicalMaterial({
+        color: 0x10b981,
+        emissive: 0x064e3b,
+        emissiveIntensity: 0.35,
+        roughness: 0.18,
+        metalness: 0.9,
+        clearcoat: 0.9,
+        transparent: true,
+        opacity: 0.72
       });
 
       const networkGroup = new THREE.Group();
       scene.add(networkGroup);
 
+      // Layered Crystal + Metallic Lattice Sculpture
       const coreGeo = new THREE.IcosahedronGeometry(5.5, 1);
       const coreMesh = new THREE.Mesh(coreGeo, threePrimaryMat);
       coreMesh.position.set(11, 2, -5);
       networkGroup.add(coreMesh);
 
-      const ringGeo = new THREE.TorusGeometry(8, 0.18, 16, 80);
+      const innerCrystal = new THREE.Mesh(new THREE.IcosahedronGeometry(3.4, 0), crystalCoreMat);
+      innerCrystal.position.set(11, 2, -5);
+      networkGroup.add(innerCrystal);
+
+      const ringGeo = new THREE.TorusGeometry(8, 0.18, 24, 100);
       const ringMesh = new THREE.Mesh(ringGeo, threeSecondaryMat);
       ringMesh.position.set(11, 2, -5);
       ringMesh.rotation.x = Math.PI / 3;
       networkGroup.add(ringMesh);
 
-      const nodesList = [coreMesh, ringMesh];
+      const outerHalo = new THREE.Mesh(new THREE.TorusGeometry(10.2, 0.09, 18, 110), threePrimaryMat);
+      outerHalo.position.set(11, 2, -5);
+      outerHalo.rotation.y = Math.PI / 4;
+      networkGroup.add(outerHalo);
+
+      const nodesList = [coreMesh, innerCrystal, ringMesh, outerHalo];
       const nodeGeos = [
-        new THREE.OctahedronGeometry(1.3, 0),
-        new THREE.BoxGeometry(1.6, 1.6, 1.6)
+        new THREE.OctahedronGeometry(1.15, 0),
+        new THREE.DodecahedronGeometry(1.05, 0)
       ];
 
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 14; i++) {
+        const mat = i % 3 === 0 ? crystalCoreMat : (i % 2 === 0 ? threePrimaryMat : threeSecondaryMat);
         const mesh = new THREE.Mesh(
           nodeGeos[i % nodeGeos.length],
-          i % 2 === 0 ? threePrimaryMat : threeSecondaryMat
+          mat
         );
         mesh.position.set(
           (Math.random() - 0.5) * 44,
