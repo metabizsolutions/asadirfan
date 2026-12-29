@@ -2,7 +2,7 @@
 
 # Asad Irfan
 
-**Industrial Automation Engineer &bull; PLC/HMI Programmer &bull; Software Developer @ MetaBiz Solutions**
+**Desktop, Mobile &amp; Web App Developer @ MetaBiz Solutions**
 
 <p>
   <a href="https://metabizsolutions.github.io/asadirfan/">
@@ -20,25 +20,25 @@
 
 ---
 
-## Featured Product
+## Featured Mobile App
 
 ### Find My Phone v2.0 — *Android Anti-Theft & GPS Recovery*
-Full-stack Android security suite built in **Kotlin**, **Jetpack Compose (120Hz)**, **Hilt**, **Room**, and **Accessibility Services** — featuring emergency keyword alarms (DND auto-override), parallel GPS + Dual-SIM SMS recovery, and Lock Screen Control Panel & Power Menu Guard protected by a SHA-256 PIN.
+Native Android security suite built in **Kotlin**, **Jetpack Compose (120Hz)**, **Hilt**, **Room**, and **Accessibility Services** — featuring emergency keyword alarms (DND auto-override), parallel GPS + Dual-SIM SMS recovery, and Lock Screen Control Panel & Power Menu Guard protected by a SHA-256 PIN.
 
 **Links:** [Live Site & APK](https://asadirfan970.github.io/FindMyPhoneWebsite/) &bull; [Source Code](https://github.com/asadirfan970/FindMyPhone)
 
 ---
 
-## Other Engineered Deployments
+## Selected Desktop, Mobile & Web Projects
 
-| Project | Domain | Stack |
+| Project | Platform | Stack |
 | :--- | :--- | :--- |
-| **Automated Batching PLC & HMI Suite** | Industrial Manufacturing | `Siemens TIA Portal` `WinCC` `Ladder/ST` `Modbus TCP` |
-| **Industrial SCADA & Data Logger** | Smart Factory IoT | `C# / .NET` `OPC-UA` `SQL Server` |
-| **End-to-End Cloud Automation Suite** | US Dynamic Solutions Client | `Python` `Selenium` `AWS Lambda` `ETL` |
-| **Market Intelligence & Data Pipeline** | US E-commerce Logistics (50k+/hr) | `Scrapy` `MongoDB` `Data Warehousing` |
-| **Shamim Autos Industrial Inventory & POS** | Automotive Supplies | `C# / WinForms` `MySQL` `Barcode` |
-| **Baloch Tools Data Management & POS** | Hardware Wholesale | `Python / Tkinter` `SQLite` `Web` `Kotlin` |
+| **Baloch Tools Suite** | Desktop, Web & Android | `Python` `SQLite` `Web Dashboard` `Kotlin` |
+| **Shamim Autos Inventory & POS** | Windows Desktop | `C# / WinForms` `MySQL` `Barcode` |
+| **Gasoora Brothers Restaurant & Bakery POS** | Windows Desktop | `C#` `Recipe Costing` `KOT Routing` |
+| **Al-Shifa Pharmacy Ledger & POS** | Windows Desktop | `C#` `SQL` `Expiry Alerts` |
+| **End-to-End Cloud Automation Suite** | Web & Cloud | `Python` `Selenium` `AWS Lambda` `ETL` |
+| **Market Intelligence & Data Pipeline** | Web & Data (50k+/hr) | `Scrapy` `MongoDB` `Normalization` |
 
 ---
 

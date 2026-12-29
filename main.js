@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Asad Irfan — Portfolio Interactive Logic & Verified Projects
+   Asad Irfan — Desktop, Mobile & Web App Portfolio
    ========================================================================== */
 
 (function () {
@@ -7,75 +7,69 @@
 
   const projects = [
     {
-      title: 'Automated Batching PLC & HMI Control Suite',
-      category: 'plc',
-      categoryLabel: 'PLC & HMI',
-      icon: 'fa-microchip',
-      client: 'Industrial Manufacturing & Processing',
+      title: 'Baloch Tools Suite — Desktop, Web & Android',
+      category: 'desktop',
+      categoryLabel: 'Desktop, Web & Mobile',
+      icon: 'fa-screwdriver-wrench',
+      client: 'Hardware & Machinery Wholesale',
       description:
-        'Full PLC routine sequencing written in Ladder Logic and Structured Text with custom operator HMI touch panels, PID process control, live diagnostic telemetry, and alarm management.',
-      tags: ['Siemens TIA Portal', 'WinCC HMI', 'Ladder Logic', 'Modbus TCP'],
-      repoUrl: '',
+        'Complete offline-first inventory and multi-user billing platform built with Python/CustomTkinter and SQLite, extended with OneDrive cloud backups, a live online sales web dashboard, and a native Kotlin Android companion app.',
+      tags: ['Python', 'SQLite', 'Web Dashboard', 'Kotlin App'],
       liveUrl: ''
     },
     {
-      title: 'Industrial SCADA & High-Frequency Data Logger',
-      category: 'plc',
-      categoryLabel: 'PLC & HMI',
-      icon: 'fa-chart-line',
-      client: 'Smart Factory & Industrial IoT Hub',
+      title: 'Shamim Autos Inventory & POS',
+      category: 'desktop',
+      categoryLabel: 'Desktop & POS',
+      icon: 'fa-car-side',
+      client: 'Automotive Spare Parts',
       description:
-        'Continuous industrial data acquisition gateway bridging shop-floor PLCs to SQL historians via OPC-UA and Modbus protocols for yield auditing, cycle analysis, and predictive upkeep.',
-      tags: ['C# / .NET', 'OPC-UA', 'SQL Server', 'IoT Gateway'],
-      repoUrl: '',
+        'Customized Windows spare parts POS and inventory software featuring barcode cataloging, serial tracking, supplier billing ledgers, multi-counter querying, and cashier permission locks.',
+      tags: ['C# / WinForms', 'MySQL', 'Barcode', 'Ledgers'],
+      liveUrl: 'https://shamim-autos-website.vercel.app'
+    },
+    {
+      title: 'Gasoora Brothers Restaurant & Bakery POS',
+      category: 'desktop',
+      categoryLabel: 'Desktop & POS',
+      icon: 'fa-utensils',
+      client: 'Restaurant & Bakery',
+      description:
+        'Two specialized desktop POS suites covering custom recipe ingredient costing, batch sizing, Kitchen Order Ticket (KOT) routing, sales ledgers, and fast counter checkouts.',
+      tags: ['C# Desktop', 'Recipe Costing', 'KOT Routing', 'Billing'],
+      liveUrl: ''
+    },
+    {
+      title: 'Al-Shifa Pharmacy Ledger & POS',
+      category: 'desktop',
+      categoryLabel: 'Desktop & POS',
+      icon: 'fa-prescription-bottle-medical',
+      client: 'Pharmacy & Medical Retail',
+      description:
+        'Dedicated medical store POS tracking drug batch codes, automatic expiry notifications, fast salt/formula search, supplier logs, and daily profit reporting.',
+      tags: ['C# Desktop', 'SQL Database', 'Expiry Alerts', 'Reporting'],
       liveUrl: ''
     },
     {
       title: 'End-to-End Cloud Automation Suite',
-      category: 'automation',
-      categoryLabel: 'Automation & Data',
+      category: 'web',
+      categoryLabel: 'Web & Cloud',
       icon: 'fa-gears',
       client: 'US Dynamic Solutions Client',
       description:
-        'Autonomous software bot orchestrator for lead generation, multi-portal synchronization, and automated document workflow management using headless containers and serverless cron jobs.',
-      tags: ['Python', 'Selenium', 'AWS Lambda', 'ETL Automation'],
-      repoUrl: '',
+        'Autonomous web automation orchestrator for lead generation, multi-portal synchronization, and automated document workflows built with headless containers and serverless cron jobs.',
+      tags: ['Python', 'Selenium', 'AWS Lambda', 'ETL'],
       liveUrl: ''
     },
     {
       title: 'Market Intelligence & Data Pipeline',
-      category: 'automation',
-      categoryLabel: 'Automation & Data',
-      icon: 'fa-database',
+      category: 'web',
+      categoryLabel: 'Web & Cloud',
+      icon: 'fa-chart-line',
       client: 'US E-commerce Logistics Client',
       description:
-        'High-throughput distributed scraping engine tracking inventory, price variations, and catalog shifts across 50,000+ data points hourly with automated normalization and NoSQL persistence.',
-      tags: ['Scrapy', 'MongoDB', 'Data Cleansing', 'Data Warehousing'],
-      repoUrl: '',
-      liveUrl: ''
-    },
-    {
-      title: 'Shamim Autos Industrial Inventory & POS',
-      category: 'pos',
-      categoryLabel: 'POS & Inventory',
-      icon: 'fa-car-side',
-      client: 'Industrial & Automotive Supplies',
-      description:
-        'Industrial-grade POS and inventory software handling complex barcode cataloging, supplier ledger reconciliations, multi-counter querying, and real-time stock forecasting.',
-      tags: ['C# / WinForms', 'MySQL', 'Inventory Auditing', 'Barcode'],
-      repoUrl: '',
-      liveUrl: 'https://shamim-autos-website.vercel.app'
-    },
-    {
-      title: 'Baloch Tools Data Management & POS',
-      category: 'pos',
-      categoryLabel: 'POS & Inventory',
-      icon: 'fa-screwdriver-wrench',
-      client: 'Hardware & Machinery Wholesale',
-      description:
-        'Offline-first retail inventory and billing platform built for zero-latency checkout, automated invoice printing, OneDrive backups, and warehouse stock tracking—extended with a web dashboard and Kotlin Android companion app.',
-      tags: ['Python / Tkinter', 'SQLite', 'Thermal Print', 'Kotlin App'],
-      repoUrl: '',
+        'High-throughput web data engine tracking inventory, price changes, and catalog shifts across 50,000+ records per hour with automated normalization and MongoDB storage.',
+      tags: ['Scrapy', 'MongoDB', 'Web Data', 'Normalization'],
       liveUrl: ''
     }
   ];
@@ -141,7 +135,7 @@
       activeFilter === 'all' ? projects : projects.filter((p) => p.category === activeFilter);
 
     if (filterCount) {
-      filterCount.textContent = `Showing ${filtered.length} deployment${filtered.length === 1 ? '' : 's'}`;
+      filterCount.textContent = `Showing ${filtered.length} application${filtered.length === 1 ? '' : 's'}`;
     }
 
     projectsGrid.innerHTML = filtered
