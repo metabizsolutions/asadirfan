@@ -1,0 +1,24 @@
+# Asad Irfan
+
+> Industrial Automation Engineer, PLC/HMI Programmer, and Software Developer at MetaBiz Solutions (Muzaffargarh, Punjab, Pakistan).
+
+## Official Links
+
+- [Portfolio Website](https://metabizsolutions.github.io/asadirfan/)
+- [MetaBiz Solutions](https://metabizsolutions.github.io/official-website/)
+- [GitHub](https://github.com/asadirfan970)
+- [LinkedIn](https://www.linkedin.com/in/asad-irfan-b2294232b/)
+- [Fiverr](https://www.fiverr.com/asadirfan999)
+- [Upwork](https://www.upwork.com/freelancers/~0180014878919c06c4)
+- Email: asadirfanmzg@gmail.com
+- WhatsApp: https://wa.me/923226527520
+
+## Featured Projects
+
+- **Find My Phone v2.0** ([Live Site & APK](https://asadirfan970.github.io/FindMyPhoneWebsite/) · [GitHub](https://github.com/asadirfan970/FindMyPhone)): Android anti-theft security suite in Kotlin, Jetpack Compose (120Hz), Hilt, Room, and Accessibility Services with DND siren override, Dual-SIM GPS SMS recovery, and lock-screen tamper guard.
+- **Automated Batching PLC & HMI Control Suite**: Siemens TIA Portal (S7-1200/1500), WinCC HMI, Ladder Logic / Structured Text, PID loops, Modbus TCP.
+- **Industrial SCADA & High-Frequency Data Logger**: C# / .NET, OPC-UA, Modbus, SQL Server historian gateway.
+- **End-to-End Cloud Automation Suite**: Python, Selenium, AWS Lambda, ETL automation for a US client.
+- **Market Intelligence & Data Pipeline**: Distributed Scrapy + MongoDB pipeline processing 50,000+ records/hr.
+- **Shamim Autos Industrial Inventory & POS**: C# / WinForms, MySQL, barcode cataloging & supplier ledgers.
+- **Baloch Tools Data Management & POS**: Python / CustomTkinter, SQLite, thermal print automation, OneDrive backup, web dashboard & Kotlin Android app.

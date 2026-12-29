@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metabizsolutions.github.io/asadirfan/sitemap.xml

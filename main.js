@@ -1,195 +1,261 @@
-// Initialize AOS (Animate On Scroll)
-AOS.init({
-    duration: 1000,
-    once: false,
-    mirror: true,
-    offset: 100,
-    easing: 'ease-in-out'
-});
+/* ==========================================================================
+   Asad Irfan — Portfolio Interactive Logic & Verified Projects
+   ========================================================================== */
 
-// Add animation order to skill items
-function initSkillAnimations() {
-    const skillItems = document.querySelectorAll('.skill-item');
-    skillItems.forEach((item, index) => {
-        item.style.setProperty('--animation-order', index);
-    });
-}
+(function () {
+  'use strict';
 
-// Add animation order to social links
-function initSocialAnimations() {
-    const socialLinks = document.querySelectorAll('.social-link');
-    socialLinks.forEach((link, index) => {
-        link.style.setProperty('--animation-order', index);
-    });
-}
-
-// Smooth scrolling with offset for header
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            const headerOffset = 100;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-        });
-    });
-}
-
-// Active navigation link update with intersection observer
-function updateActiveNavLink() {
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    const options = {
-        threshold: 0.5,
-        rootMargin: '-50% 0% -50% 0%'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const currentId = entry.target.getAttribute('id');
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${currentId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
-    }, options);
-
-    sections.forEach(section => observer.observe(section));
-}
-
-// Form submission handling with animation
-function handleFormSubmission() {
-    const form = document.getElementById('contactForm');
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Add animation class to form
-            form.classList.add('form-submitted');
-            
-            // Show success message with animation
-            const successMessage = document.createElement('div');
-            successMessage.className = 'alert alert-success mt-3';
-            successMessage.textContent = 'Thank you for your message! I will get back to you soon.';
-            successMessage.style.opacity = '0';
-            form.appendChild(successMessage);
-            
-            // Animate success message
-            setTimeout(() => {
-                successMessage.style.transition = 'opacity 0.5s ease';
-                successMessage.style.opacity = '1';
-            }, 100);
-
-            // Reset form after delay
-            setTimeout(() => {
-                form.reset();
-                successMessage.style.opacity = '0';
-                setTimeout(() => {
-                    successMessage.remove();
-                    form.classList.remove('form-submitted');
-                }, 500);
-            }, 3000);
-        });
+  const projects = [
+    {
+      title: 'Automated Batching PLC & HMI Control Suite',
+      category: 'plc',
+      categoryLabel: 'PLC & HMI',
+      icon: 'fa-microchip',
+      client: 'Industrial Manufacturing & Processing',
+      description:
+        'Full PLC routine sequencing written in Ladder Logic and Structured Text with custom operator HMI touch panels, PID process control, live diagnostic telemetry, and alarm management.',
+      tags: ['Siemens TIA Portal', 'WinCC HMI', 'Ladder Logic', 'Modbus TCP'],
+      repoUrl: '',
+      liveUrl: ''
+    },
+    {
+      title: 'Industrial SCADA & High-Frequency Data Logger',
+      category: 'plc',
+      categoryLabel: 'PLC & HMI',
+      icon: 'fa-chart-line',
+      client: 'Smart Factory & Industrial IoT Hub',
+      description:
+        'Continuous industrial data acquisition gateway bridging shop-floor PLCs to SQL historians via OPC-UA and Modbus protocols for yield auditing, cycle analysis, and predictive upkeep.',
+      tags: ['C# / .NET', 'OPC-UA', 'SQL Server', 'IoT Gateway'],
+      repoUrl: '',
+      liveUrl: ''
+    },
+    {
+      title: 'End-to-End Cloud Automation Suite',
+      category: 'automation',
+      categoryLabel: 'Automation & Data',
+      icon: 'fa-gears',
+      client: 'US Dynamic Solutions Client',
+      description:
+        'Autonomous software bot orchestrator for lead generation, multi-portal synchronization, and automated document workflow management using headless containers and serverless cron jobs.',
+      tags: ['Python', 'Selenium', 'AWS Lambda', 'ETL Automation'],
+      repoUrl: '',
+      liveUrl: ''
+    },
+    {
+      title: 'Market Intelligence & Data Pipeline',
+      category: 'automation',
+      categoryLabel: 'Automation & Data',
+      icon: 'fa-database',
+      client: 'US E-commerce Logistics Client',
+      description:
+        'High-throughput distributed scraping engine tracking inventory, price variations, and catalog shifts across 50,000+ data points hourly with automated normalization and NoSQL persistence.',
+      tags: ['Scrapy', 'MongoDB', 'Data Cleansing', 'Data Warehousing'],
+      repoUrl: '',
+      liveUrl: ''
+    },
+    {
+      title: 'Shamim Autos Industrial Inventory & POS',
+      category: 'pos',
+      categoryLabel: 'POS & Inventory',
+      icon: 'fa-car-side',
+      client: 'Industrial & Automotive Supplies',
+      description:
+        'Industrial-grade POS and inventory software handling complex barcode cataloging, supplier ledger reconciliations, multi-counter querying, and real-time stock forecasting.',
+      tags: ['C# / WinForms', 'MySQL', 'Inventory Auditing', 'Barcode'],
+      repoUrl: '',
+      liveUrl: 'https://shamim-autos-website.vercel.app'
+    },
+    {
+      title: 'Baloch Tools Data Management & POS',
+      category: 'pos',
+      categoryLabel: 'POS & Inventory',
+      icon: 'fa-screwdriver-wrench',
+      client: 'Hardware & Machinery Wholesale',
+      description:
+        'Offline-first retail inventory and billing platform built for zero-latency checkout, automated invoice printing, OneDrive backups, and warehouse stock tracking—extended with a web dashboard and Kotlin Android companion app.',
+      tags: ['Python / Tkinter', 'SQLite', 'Thermal Print', 'Kotlin App'],
+      repoUrl: '',
+      liveUrl: ''
     }
-}
+  ];
 
-// Parallax effect for hero section
-function initParallax() {
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const hero = document.querySelector('.hero');
-        if (hero) {
-            hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
-        }
+  /* Header Scroll & Mobile Menu */
+  const header = document.getElementById('siteHeader');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+
+  function setMenuOpen(open) {
+    if (!mobileNav || !menuToggle) return;
+    mobileNav.classList.toggle('open', open);
+    mobileNav.setAttribute('aria-hidden', String(!open));
+    mobileNav.inert = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!mobileNav.classList.contains('open'));
     });
-}
 
-// Active section highlighting
-const sections = document.querySelectorAll('section[id]');
+    mobileNav.addEventListener('click', (e) => {
+      if (e.target === mobileNav || e.target.closest('a')) {
+        setMenuOpen(false);
+      }
+    });
+  }
 
-let highlightTimeout;
-window.addEventListener('scroll', () => {
-    if (highlightTimeout) {
-        window.cancelAnimationFrame(highlightTimeout);
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (header) header.classList.toggle('scrolled', window.scrollY > 12);
+      let activeId = '';
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 140 && rect.bottom > 140) {
+          activeId = '#' + sec.id;
+        }
+      });
+      if (activeId) {
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === activeId));
+      }
+    },
+    { passive: true }
+  );
+
+  /* Render & Filter Projects */
+  const projectsGrid = document.getElementById('projectsGrid');
+  const filterCount = document.getElementById('projectFilterCount');
+  let activeFilter = 'all';
+
+  function renderProjects() {
+    if (!projectsGrid) return;
+    const filtered =
+      activeFilter === 'all' ? projects : projects.filter((p) => p.category === activeFilter);
+
+    if (filterCount) {
+      filterCount.textContent = `Showing ${filtered.length} deployment${filtered.length === 1 ? '' : 's'}`;
     }
 
-    highlightTimeout = window.requestAnimationFrame(() => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - sectionHeight / 3)) {
-                current = section.getAttribute('id');
-            }
-        });
+    projectsGrid.innerHTML = filtered
+      .map((p) => {
+        const idx = projects.indexOf(p);
+        const liveHtml = p.liveUrl
+          ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-link" onclick="event.stopPropagation()">Live Site <i class="fas fa-arrow-up-right-from-square"></i></a>`
+          : `<button type="button" class="inline-link" style="background:transparent;border:none;" data-specs-idx="${idx}">View Specs <i class="fas fa-arrow-right"></i></button>`;
+
+        return `
+          <article class="project-card" data-project-idx="${idx}">
+            <div class="pc-top">
+              <div class="pc-icon"><i class="fas ${p.icon}"></i></div>
+              <span class="pc-cat">${p.categoryLabel}</span>
+            </div>
+            <h3><button type="button" class="project-title-btn" data-project-idx="${idx}">${p.title}</button></h3>
+            <p>${p.description}</p>
+            <div class="tag-row">
+              ${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <div class="pc-foot">
+              <span class="pc-client">${p.client}</span>
+              ${liveHtml}
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    projectsGrid.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        openModal(projects[Number(card.dataset.projectIdx)]);
+      });
     });
-});
+  }
 
-// Floating company link
-const companyLink = document.querySelector('.company-link');
-const heroSection = document.querySelector('.hero');
-let lastScrollTop = 0;
-let ticking = false;
+  document.querySelectorAll('#projectFilters .filter-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#projectFilters .filter-tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderProjects();
+    });
+  });
 
-function updateCompanyLinkPosition() {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+  /* Accessible Modal */
+  const modal = document.getElementById('projectModal');
+  const modalClose = document.getElementById('modalClose');
 
-    if (scrollTop > heroBottom) {
-        if (!companyLink.classList.contains('floating')) {
-            companyLink.classList.add('floating');
-            companyLink.style.transform = 'translateY(0)';
-            companyLink.style.opacity = '0';
-            setTimeout(() => {
-                companyLink.style.opacity = '1';
-                companyLink.style.transform = 'translateY(0)';
-            }, 50);
-        }
+  function openModal(p) {
+    if (!modal || !p) return;
+    document.getElementById('modalCategory').textContent = p.categoryLabel;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.description;
+    document.getElementById('modalClient').textContent = p.client;
+    document.getElementById('modalTags').innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+
+    const liveBtn = document.getElementById('modalLiveBtn');
+    if (p.liveUrl) {
+      liveBtn.href = p.liveUrl;
+      liveBtn.style.display = 'inline-flex';
     } else {
-        if (companyLink.classList.contains('floating')) {
-            companyLink.style.opacity = '0';
-            companyLink.style.transform = 'translateY(20px)';
-            setTimeout(() => {
-                companyLink.classList.remove('floating');
-                companyLink.style.opacity = '1';
-                companyLink.style.transform = 'translateY(0)';
-            }, 300);
-        }
+      liveBtn.style.display = 'none';
     }
 
-    lastScrollTop = scrollTop;
-    ticking = false;
-}
+    const msg = encodeURIComponent(`Hi Asad, I saw your "${p.title}" project on your portfolio and would like to discuss something similar.`);
+    document.getElementById('modalWaBtn').href = `https://wa.me/923226527520?text=${msg}`;
 
-window.addEventListener('scroll', () => {
-    if (!ticking) {
-        window.requestAnimationFrame(() => {
-            updateCompanyLinkPosition();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
+    document.body.style.overflow = '';
+  }
+
+  if (modal && modalClose) {
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('open')) closeModal();
+        if (mobileNav && mobileNav.classList.contains('open')) setMenuOpen(false);
+      }
+    });
+  }
+
+  /* Subtle Scroll Reveal */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
         });
-        ticking = true;
-    }
-});
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+  }
 
-// Initial check for position
-updateCompanyLinkPosition();
-
-// Initialize all functions when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    initSkillAnimations();
-    initSocialAnimations();
-    initSmoothScroll();
-    updateActiveNavLink();
-    handleFormSubmission();
-    initParallax();
-});
+  renderProjects();
+})();
